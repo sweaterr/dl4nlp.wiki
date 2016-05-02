@@ -76,4 +76,34 @@ Let us step back and try a new approach. Instead of computing and storing global
 > "jumped", "over"}.
 
 We can set up this probabilistic model of known and unknown parameters and take one training example at a time in order to learn just a little bit of information for the unknown parameters based on the input, the output of the model, and the desired output of the model.
+
 At every iteration we run our model, evaluate the errors, and follow an update rule that has some notion of penalizing the model parameters that caused the error. This idea is a very old one dating back to 1986. We call this method "backpropagating" the errors (see Learning representations by back-propagating errors. David E. Rumelhart, Geoffrey E. Hinton, and Ronald J.Williams (1988).)
+
+### 4.1 Language Models (Unigrams, Bigrams, etc.)
+First, we need to create such a model that will assign a probability to
+a sequence of tokens. Let us start with an example:
+```
+"The cat jumped over the puddle."
+```
+A good language model will give this sentence a high probability
+because this is a completely valid sentence, syntactically and semantically.
+Similarly, the sentence "stock boil fish is toy" should have a very
+low probability because it makes no sense. Mathematically, we can
+call this probability on any given sequence of n words:
+![image](https://cloud.githubusercontent.com/assets/1518919/14957013/e024dcea-10bd-11e6-8ca6-f585ffe4be94.png)
+We can take the unary language model approach and break apart this probability by assuming the word occurrences are completely independent:
+![image](https://cloud.githubusercontent.com/assets/1518919/14957017/e6700660-10bd-11e6-95b8-845adf60ca6b.png)
+However, we know this is a bit ludicrous because we know the next word is highly contingent upon the previous sequence of words. And the silly sentence example might actually score highly. So perhaps we let the probability of the sequence depend on the pairwise probability of a word in the sequence and the word next to it. We call this the bigram model and represent it as:
+![image](https://cloud.githubusercontent.com/assets/1518919/14957034/048d7be6-10be-11e6-8f56-b69a3d9fba1b.png)
+
+Again this is certainly a bit naive since we are only concerning
+ourselves with pairs of neighboring words rather than evaluating a
+whole sentence, but as we will see, this representation gets us pretty
+far along. Note in the Word-Word Matrix with a context of size 1, we
+basically can learn these pairwise probabilities. But again, this would
+require computing and storing global information about a massive
+dataset.
+
+Now that we understand how we can think about a sequence of
+tokens having a probability, let us observe some example models that
+could learn these probabilities.
