@@ -90,10 +90,15 @@ because this is a completely valid sentence, syntactically and semantically.
 Similarly, the sentence "stock boil fish is toy" should have a very
 low probability because it makes no sense. Mathematically, we can
 call this probability on any given sequence of n words:
+
 ![image](https://cloud.githubusercontent.com/assets/1518919/14957013/e024dcea-10bd-11e6-8ca6-f585ffe4be94.png)
+
 We can take the unary language model approach and break apart this probability by assuming the word occurrences are completely independent:
+
 ![image](https://cloud.githubusercontent.com/assets/1518919/14957017/e6700660-10bd-11e6-95b8-845adf60ca6b.png)
+
 However, we know this is a bit ludicrous because we know the next word is highly contingent upon the previous sequence of words. And the silly sentence example might actually score highly. So perhaps we let the probability of the sequence depend on the pairwise probability of a word in the sequence and the word next to it. We call this the bigram model and represent it as:
+
 ![image](https://cloud.githubusercontent.com/assets/1518919/14957034/048d7be6-10be-11e6-8f56-b69a3d9fba1b.png)
 
 Again this is certainly a bit naive since we are only concerning
@@ -107,3 +112,19 @@ dataset.
 Now that we understand how we can think about a sequence of
 tokens having a probability, let us observe some example models that
 could learn these probabilities.
+
+## 4.2 Continuous Bag of Words Model (CBOW)
+
+One approach is to treat {"The", "cat", ’over", "the’, "puddle"} as a
+context and from these words, be able to predict or generate the
+center word "jumped". This type of model we call a Continuous Bag
+of Words (CBOW) Model.
+
+Let’s discuss the CBOW Model above in greater detail. First, we
+set up our known parameters. Let the known parameters in our
+model be the sentence represented by one-hot word vectors. The
+input one hot vectors or context we will represent with an x
+(c). And the output as y (c) and in the CBOW model, since we only have one
+output, so we just call this y which is the one hot vector of the known
+center word. Now let’s define our unknowns in our model.
+
