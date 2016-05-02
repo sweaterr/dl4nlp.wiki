@@ -52,22 +52,20 @@ We then take the submatrix of U1:|V|,1:k to be our word embedding matrix. This w
 
 ![image](https://cloud.githubusercontent.com/assets/1518919/14956429/afdb66ce-10ba-11e6-89ea-1a2f95b1cee7.png)
 
-Both of these methods give us word vectors that are more than
-sufficient to encode semantic and syntactic (part of speech) information
-but are associated with many other problems:
-• The dimensions of the matrix change very often (new words are
+Both of these methods give us word vectors that are more than sufficient to encode semantic and syntactic (part of speech) information but are associated with many other problems:
+* The dimensions of the matrix change very often (new words are
 added very frequently and corpus changes in size).
-• The matrix is extremely sparse since most words do not co-occur.
-• The matrix is very high dimensional in general (≈ 106 × 106
-)
-• Quadratic cost to train (i.e. to perform SVD)
-• Requires the incorporation of some hacks on X to account for the
-drastic imbalance in word frequency
+* The matrix is extremely sparse since most words do not co-occur.
+* The matrix is very high dimensional in general (≈ 106 × 106)
+* Quadratic cost to train (i.e. to perform SVD)
+* Requires the incorporation of some hacks on X to account for the drastic imbalance in word frequency 
 Some solutions to exist to resolve some of the issues discussed above:
-• Ignore function words such as "the", "he", "has", etc.
-• Apply a ramp window – i.e. weight the co-occurrence count based
+* Ignore function words such as "the", "he", "has", etc.
+* Apply a ramp window – i.e. weight the co-occurrence count based
 on distance between the words in the document.
-• Use Pearson correlation and set negative counts to 0 instead of
+* Use Pearson correlation and set negative counts to 0 instead of
 using just raw count.
 As we see in the next section, iteration based methods solve many
 of these issues in a far more elegant manner.
+
+## 4 Iteration Based Methods
