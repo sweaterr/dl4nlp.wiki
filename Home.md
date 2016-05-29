@@ -1,1 +1,4 @@
-Welcome to the dl4nlp wiki!
+## Reference
+
+### Backpropagation
+[Note for Backpropagation](https://www.ics.uci.edu/~pjsadows/notes.pdf)
