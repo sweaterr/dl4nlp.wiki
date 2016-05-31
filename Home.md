@@ -1,6 +1,6 @@
 ## Reference
 
-### stanford dl4nlp lecture note
+### Stanford dl4nlp lecture note
 * [Lecture note 1](http://cs224d.stanford.edu/lecture_notes/notes1.pdf)
 * [Lecture note 2](http://cs224d.stanford.edu/lecture_notes/notes2.pdf)
 * [Lecture note 3](http://cs224d.stanford.edu/lecture_notes/notes3.pdf)
