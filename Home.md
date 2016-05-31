@@ -9,3 +9,4 @@
 
 ### word2vec
 * [woer2vec explained](http://arxiv.org/pdf/1402.3722v1.pdf)
+* [word2vec Parameter Learning Explained](http://www-personal.umich.edu/~ronxin/pdf/w2vexp.pdf)
